@@ -1,0 +1,60 @@
+# Redrob Hackathon — Submission Metadata
+# India Runs Data & AI Challenge
+
+team_name: "team-sathwick"
+
+primary_contact:
+  name: "Sathwick"
+  email: "sathwick@example.com"   # Update with actual email
+  phone: "+91-XXXXXXXXXX"          # Update with actual phone
+
+team_members:
+  - name: "Sathwick"
+    email: "sathwick@example.com"
+    role: "Solo Participant — ML Engineer"
+
+github_repo: "https://github.com/sathwick-k/redrob-ranker"
+sandbox_link: "https://huggingface.co/spaces/sathwick-k/redrob-ranker"
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Ubuntu 24, Python 3.11"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 24.04"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architectural discussion and code review. No candidate
+  data was fed to any LLM. All scoring logic, JD interpretation, weights,
+  and Python implementation were designed and written manually based on
+  close reading of the hackathon documents (job_description.docx,
+  redrob_signals_doc.docx, submission_spec.docx).
+
+methodology_summary: |
+  Multi-signal feature-based ranker with explicit JD-derived weights.
+  Seven scoring components: (1) experience years, sweet spot 6-8y max 15pts;
+  (2) title/role relevance, AI/ML engineering titles +20pts, bad domains
+  penalized; (3) core IR/ML skills weighted by proficiency x duration x
+  endorsements, max 25pts; (4) career history quality, product vs services
+  discrimination, max 15pts; (5) India Tier-1 city location, max 8pts;
+  (6) behavioral engagement signals (last-active recency, response rate,
+  notice period, GitHub activity), max 12pts; (7) bonus skills max 5pts.
+  Honeypot detection zeros candidates with impossible experience timelines
+  or implausible skill proficiency patterns. Runtime: ~25s on single CPU
+  core for 100K candidates. No ML model, no GPU, no external APIs.
+  Pure Python 3.11 stdlib.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
